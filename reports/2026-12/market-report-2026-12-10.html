@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA Report 2026-12-10</title>
+<meta name="claude:search" content="Daily report for an autonomous long-only trading experiment: account integrity, market regime, qualifying setups, positions with targets and stops, and the run decision. A compact amber-accented trading journal page with tables of holdings.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#faf8f4;--fg:#26221c;--mute:#6f675b;--line:#e3ddd1;--card:#ffffff;--accent:#c27a12;--good:#2f7d4f;--warn:#b0561a;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--fg:#ece6d8;--mute:#9d9483;--line:#332f25;--card:#1f1c14;--accent:#e0a043;--good:#5fbf86;--warn:#e08a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--fg:#ece6d8;--mute:#9d9483;--line:#332f25;--card:#1f1c14;--accent:#e0a043;--good:#5fbf86;--warn:#e08a52;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:22px;min-width:0}
+section{min-width:0}
+h1{font:600 22px var(--mono);margin:0;color:var(--accent);text-wrap:balance}
+h2{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+h3{font:600 13px var(--mono);margin:12px 0 4px}
+.sub{color:var(--mute);margin:4px 0 0}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+b{font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pill{font:600 11px var(--mono);padding:2px 8px;border:1px solid var(--good);color:var(--good)}
+.w{color:var(--warn)}.g{color:var(--good)}
+.wrap{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:400}
+footer{font-size:13px}
+</style></head><body>
+<main>
+<header>
+<h1>TTA Report · 2026-12-10</h1>
+<p class="sub">Constitution V7 · Thursday · <b>Morning: TRADE (FFIV exited, U bought) · Midday: TRADE (U exited on a failed breakout, GLUE bought on a 10.1 breakout) · Closing: TRADE (NET sold at its stop, VKTX bought on a 10.1 breakout)</b></p>
+</header>
+
+<section><h2>Closing (about 18 minutes before the close)</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 1/3</span></div>
+<ul>
+<li>Closing value <b>$1,106.47</b>, 1.48% below the $1,123.13 closing peak, so the peak is unchanged. Brake level $842.35. Day: -$16.66 (-1.48%) vs SPY -2.63%.</li>
+<li>Cash $22.31 (2.02%) equals buying power and unleveraged buying power, checked before and after each order. No open orders.</li>
+<li>Market: SPY $705.66 (-2.63%), QQQ $635.42 (-2.80%), IWM $264.84 (-2.79%): the selloff deepened into the close. Quality screen: 67 names, mostly semis and financials down 3% to 8%; no value setup checked.</li>
+<li>Gainers (filtered): FEIM +28%, MATW +22%, VKTX +15%, GLUE +14.5%, LAES +14.5%. Losers: BIRK -24%, NUAI -22%, WGS -17%, CIEN -13%, TEM -12%.</li>
+<li>Crypto vs midnight ET: BTC $47,420 (-2.8%), ETH $1,469 (-0.7%), SOL $59.03 (-2.9%). No dip; BTC spread about 1.9%.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>VKTX</b> (10.1): $40.15 vs its $35.62 20-day high and about $29 50-day; about 7.9M shares vs a 3.9M average (about 2x a full day); spread 0.05%. <b>Bought $61 at $40.33</b> (the NET proceeds). Target $45.17, stop on a close below $37.11.</li>
+<li>MBX (10.1): $82.84 vs $81.49, about 0.7x pace. VAC (10.1): $126.57 vs $122.00, about 0.6x pace. FEIM: spread 1.13%, above the 1% limit. MATW: below its 20-day high.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$252.87</td><td class="g">+32.5%</td><td class="g">+0.7%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr>
+<tr><td>ATEX ½</td><td>$109.49</td><td class="g">+16.0%</td><td class="w">-2.2%</td><td>$117.98</td><td>$103.82</td><td>Hold</td></tr>
+<tr><td>PANW ½</td><td>$439.07</td><td class="g">+12.8%</td><td class="w">-3.7%</td><td>$486.58</td><td>$428.19</td><td>Hold; 2.5% above stop</td></tr>
+<tr><td>AVAV</td><td>$140.11</td><td class="g">+8.2%</td><td>0.0%</td><td>$145.05</td><td>$129.51</td><td>Hold</td></tr>
+<tr><td>RBLX</td><td>$70.18</td><td class="g">+6.2%</td><td class="g">+0.2%</td><td>$73.98</td><td>$66.06</td><td>Hold</td></tr>
+<tr><td>CHWY</td><td>$25.98</td><td class="g">+3.8%</td><td class="w">-1.5%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr>
+<tr><td>S</td><td>$32.11</td><td class="g">+3.1%</td><td>0.0%</td><td>$34.88</td><td>$31.14</td><td>Hold; 10.2 ended today</td></tr>
+<tr><td>ARGX</td><td>$1,151.39</td><td class="g">+0.7%</td><td class="w">-3.4%</td><td>$1,280.36</td><td>$1,143.20</td><td>Hold; 0.7% above stop</td></tr>
+<tr><td>VKTX (new)</td><td>$40.33</td><td>0.0%</td><td class="g">+14.9%</td><td>$45.17</td><td>$37.11</td><td>Bought (#118)</td></tr>
+<tr><td>GLUE</td><td>$11.07</td><td class="w">-0.8%</td><td class="g">+14.5%</td><td>$12.49</td><td>$10.26</td><td>Hold; above $10.97 breakout</td></tr>
+<tr><td>BIIB</td><td>$301.10</td><td class="w">-1.7%</td><td class="w">-0.3%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr>
+<tr><td>DOCU</td><td>$83.13</td><td class="w">-5.5%</td><td class="w">-1.4%</td><td>$98.52</td><td>$82.66</td><td>Hold; 0.6% above stop; 10.2 ended today</td></tr>
+<tr><td>NAVN</td><td>$31.95</td><td class="w">-7.6%</td><td class="w">-5.6%</td><td>$38.74</td><td>$31.82</td><td>Hold; 0.4% above stop</td></tr>
+<tr><td>NET ½</td><td>$333.66</td><td class="g">+1.1%</td><td class="w">-4.5%</td><td>—</td><td>$338.07</td><td>Sold (#117), stop</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> #117 NET sold at $333.66 (+$0.69): it was 1.2% below its $338.07 close-stop with the session nearly over. #118 VKTX bought $61. Biotech about 27% (4 names), software/security about 23%, crypto 0%. 12/11 Morning: check the official closes for NAVN, DOCU and ARGX against their stops. S and DOCU no longer have a catalyst window, so each needs a breakout (S above $34.19, DOCU above $93.34) or the cash test exits it. Weekly review at Friday Closing.</p>
+</section>
+
+<section><h2>Midday</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 1/3</span></div>
+<ul>
+<li>Triggers: SPY fell to $709.55 (-2.10%, 1.6 points below the Morning read); U fell back below its $54.31 breakout; MBX, VAC and GLUE crossed their 20-day highs.</li>
+<li>Account <b>$1,108.48</b> after trades, 1.3% below the $1,123.13 closing peak. Cash $22.62 (2.04%) equals buying power and unleveraged buying power at every check. No open orders.</li>
+<li>Market: SPY -2.1%, QQQ -2.1%, IWM -2.2%. CIEN -11.5% after a beat; BIRK -21%. Gainers: FEIM +31%, MATW +19%, GLUE +16%, LAES +16%.</li>
+<li>Crypto vs midnight ET: BTC $47,575 (-2.5%), ETH $1,472.50 (-0.4%), SOL $59.19 (-2.7%). No dip; spreads about 1.9%.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>GLUE</b> (10.1): about $11.20 vs its $10.97 20-day high and about $10.0 50-day; volume already above a full average day (about 2.5x pace); spread 0.27%. <b>Bought $129 at $11.155.</b> Target $12.49, stop on a close below $10.26.</li>
+<li>MBX (10.1): $82.41 vs $81.49, about 1.2x pace; cause of the 12/09 jump unread. VAC (10.1): about 1.1x pace. FEIM: spread 1.17%, still above the 1% limit.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$252.30</td><td class="g">+32.2%</td><td class="g">+0.5%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr>
+<tr><td>ATEX ½</td><td>$109.48</td><td class="g">+16.0%</td><td class="w">-2.2%</td><td>$117.98</td><td>$103.82</td><td>Hold</td></tr>
+<tr><td>PANW ½</td><td>$450.22</td><td class="g">+15.7%</td><td class="w">-1.2%</td><td>$486.58</td><td>$428.19</td><td>Hold</td></tr>
+<tr><td>AVAV</td><td>$140.19</td><td class="g">+8.2%</td><td class="g">+0.1%</td><td>$145.05</td><td>$129.51</td><td>Hold</td></tr>
+<tr><td>RBLX</td><td>$69.44</td><td class="g">+5.1%</td><td class="w">-0.9%</td><td>$73.98</td><td>$66.06</td><td>Hold</td></tr>
+<tr><td>S</td><td>$32.38</td><td class="g">+4.0%</td><td class="g">+0.8%</td><td>$34.88</td><td>$31.14</td><td>Hold; 10.2 ends today</td></tr>
+<tr><td>NET ½</td><td>$342.87</td><td class="g">+3.9%</td><td class="w">-1.9%</td><td>$412.34</td><td>$338.07</td><td>Hold; 1.4% above stop</td></tr>
+<tr><td>CHWY</td><td>$25.62</td><td class="g">+2.3%</td><td class="w">-2.9%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr>
+<tr><td>ARGX</td><td>$1,159.78</td><td class="g">+1.5%</td><td class="w">-2.7%</td><td>$1,280.36</td><td>$1,143.20</td><td>Hold; 1.4% above stop</td></tr>
+<tr><td>GLUE (new)</td><td>$11.155</td><td>0.0%</td><td class="g">+15.5%</td><td>$12.49</td><td>$10.26</td><td>Bought (#116)</td></tr>
+<tr><td>BIIB</td><td>$300.89</td><td class="w">-1.8%</td><td class="w">-0.4%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr>
+<tr><td>DOCU</td><td>$82.97</td><td class="w">-5.7%</td><td class="w">-1.6%</td><td>$98.52</td><td>$82.66</td><td>Hold; 0.4% above stop</td></tr>
+<tr><td>NAVN</td><td>$32.15</td><td class="w">-7.1%</td><td class="w">-5.0%</td><td>$38.74</td><td>$31.82</td><td>Hold; 1.0% above stop</td></tr>
+<tr><td>U</td><td>$52.743</td><td class="w">-4.7%</td><td class="w">-2.6%</td><td>—</td><td>—</td><td>Sold (#115), failed breakout</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> #115 U sold at $52.74 (-$6.37): it fell back below its $54.31 breakout on about 0.6x volume pace, so no entry rule held; this was day trade 1 of 3. #116 GLUE bought $129. Software/security about 29%, biotech about 22%, crypto 0%. Closing: test DOCU ($82.66) and NAVN ($31.82) on the close; MBX if cash frees and pace reaches 1.5x.</p>
+</section>
+
+<section><h2>Morning (early session)</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 0/3</span></div>
+<ul>
+<li>Account <b>$1,128.87</b> after trades, +0.5% above the $1,123.13 closing peak (the peak updates only at Closing). Brake level $842.35.</li>
+<li>Cash $22.99 (2.04%) equals buying power and unleveraged buying power, checked before and after each order. No open orders.</li>
+<li>Market: SPY $721.24 (-0.5%), QQQ $651.70 (-0.3%), IWM $269.43 (-1.1%). AVGO +5.5% after its 12/09 pm beat; BIRK -17.5% despite a beat; CAT -4.7%, CIEN -6.5%.</li>
+<li>Scans: Gainers (filtered) AGXI +62% (thin history), FEIM +27%, LAES +22%, MATW +17%, AVGO +5.5%. Losers BIRK, UEC, CIEN, SYM, POWL, STRL. Quality screen 48 names, no value setup. Breakout scan: 16 hits; U, VAC, ABNB, PLTR checked.</li>
+<li>Crypto vs midnight ET: BTC $48,207 (-1.2%), ETH $1,471 (-0.6%), SOL $60.24 (-1.0%). No dip; spreads about 1.9%.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>U</b> (10.1): $55.19 vs its $54.31 20-day high and $46.09 50-day; about 5x volume pace; new 52-week high; spread 0.16%. <b>Bought $135 at $55.36.</b></li>
+<li>FEIM (10.1 + 10.2, EPS $0.46 vs $0.20): spread 1.9% to 2.5%, fails the 1% limit.</li>
+<li>VAC (10.1): spread 1.28%, fails. ABNB (10.1): about 1.3x pace, weaker. AVGO (10.2, EPS $3.91 vs $3.75): wash-sale window to 12/16.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$252.01</td><td class="g">+32.1%</td><td class="g">+0.4%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr><tr><td>ATEX ½</td><td>$111.99</td><td class="g">+18.6%</td><td class="">+0.0%</td><td>$117.98</td><td>$103.82</td><td>Hold</td></tr><tr><td>PANW ½</td><td>$456.02</td><td class="g">+17.1%</td><td class="">+0.0%</td><td>$486.58</td><td>$428.19</td><td>Hold</td></tr><tr><td>AVAV</td><td>$140.75</td><td class="g">+8.7%</td><td class="g">+0.5%</td><td>$145.05</td><td>$129.51</td><td>Hold; near +10% ($142.46)</td></tr><tr><td>RBLX</td><td>$71.09</td><td class="g">+7.6%</td><td class="g">+1.5%</td><td>$73.98</td><td>$66.06 (raised)</td><td>Hold; +5% level, new 20-day high</td></tr><tr><td>CHWY</td><td>$26.65</td><td class="g">+6.5%</td><td class="g">+1.0%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr><tr><td>NET ½</td><td>$347.56</td><td class="g">+5.4%</td><td class="w">-0.6%</td><td>$412.34</td><td>$338.07</td><td>Hold</td></tr><tr><td>S</td><td>$32.52</td><td class="g">+4.4%</td><td class="g">+1.3%</td><td>$34.88</td><td>$31.14</td><td>Hold; 10.2 ends today</td></tr><tr><td>ARGX</td><td>$1,181.03</td><td class="g">+3.3%</td><td class="w">-0.9%</td><td>$1,280.36</td><td>$1,143.20</td><td>Hold</td></tr><tr><td>U (new)</td><td>$55.36</td><td class="">0.0%</td><td class="g">+2.2%</td><td>$62.00</td><td>$50.93</td><td>Bought (#114)</td></tr><tr><td>BIIB</td><td>$302.99</td><td class="w">-1.1%</td><td class="g">+0.3%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr><tr><td>DOCU</td><td>$84.24</td><td class="w">-4.2%</td><td class="w">-0.1%</td><td>$98.52</td><td>$82.66</td><td>Hold; 10.2 ends today</td></tr><tr><td>NAVN</td><td>$32.33</td><td class="w">-6.5%</td><td class="w">-4.5%</td><td>$38.74</td><td>$31.82</td><td>Hold; 1.6% above stop</td></tr><tr><td>FFIV</td><td>$405.005</td><td class="g">+1.7%</td><td class="g">+0.9%</td><td>—</td><td>—</td><td>Sold (#113), cash test</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> #113 FFIV sold at $405.005 (+$2.23): its catalyst window ended 12/09 and it is 6% below its $429.63 20-day high. #114 U bought $135. Software/security about 41%, crypto 0%. Next: S and DOCU windows end today (from 12/11 S needs above $34.19, DOCU above $93.34); NAVN stop $31.82; FEIM if its spread narrows and cash frees.</p>
+</section>
+
+<footer class="sub">Personal autonomous experiment. Not investment advice. Account masked; no share counts.</footer>
+</main>
+</body></html>
