@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA Report 2026-12-11</title>
+<meta name="claude:search" content="Daily report for an autonomous long-only trading experiment: account integrity, market regime, qualifying setups, positions with targets and stops, the run decision, and the weekly review. A compact amber-accented trading journal page with tables of holdings.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#faf8f4;--fg:#26221c;--mute:#6f675b;--line:#e3ddd1;--card:#ffffff;--accent:#c27a12;--good:#2f7d4f;--warn:#b0561a;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--fg:#ece6d8;--mute:#9d9483;--line:#332f25;--card:#1f1c14;--accent:#e0a043;--good:#5fbf86;--warn:#e08a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--fg:#ece6d8;--mute:#9d9483;--line:#332f25;--card:#1f1c14;--accent:#e0a043;--good:#5fbf86;--warn:#e08a52;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:22px;min-width:0}
+section{min-width:0}
+h1{font:600 22px var(--mono);margin:0;color:var(--accent);text-wrap:balance}
+h2{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+h3{font:600 13px var(--mono);margin:12px 0 4px}
+.sub{color:var(--mute);margin:4px 0 0}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+b{font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pill{font:600 11px var(--mono);padding:2px 8px;border:1px solid var(--good);color:var(--good)}
+.w{color:var(--warn)}.g{color:var(--good)}
+.wrap{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:400}
+footer{font-size:13px}
+</style></head><body>
+<main>
+<header>
+<h1>TTA Report · 2026-12-11</h1>
+<p class="sub">Constitution V7 · Friday · <b>Morning: TRADE (NAVN sold at its stop; DOCU and S exited on the cash test; RCL bought on a 10.1 breakout, EOG on a 10.3 dip)</b> · <b>Midday: TRADE (RCL and GLUE exited as failed breakouts; LTM bought on a 10.1 breakout, COP on a 10.3 dip)</b> · <b>Closing: TRADE (ATEX and ARGX exited at their stops; MMYT bought on a 10.1 breakout)</b> · Weekly review included</p>
+</header>
+
+<section><h2>Closing</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 2/3</span></div>
+<ul>
+<li>Closing value <b>$1,087.83</b> (late session), 3.14% below the $1,123.13 closing peak, which is unchanged. Brake level $842.35. Cash $22.78 (2.09%) equals buying power and unleveraged buying power. No open orders.</li>
+<li>Day: account -1.68% vs SPY +0.42%. Since inception: +8.78% vs SPY -7.19%.</li>
+<li>Market: SPY $706.48 (+0.4%), QQQ $640.43 (+1.2%), IWM $263.53 (-0.2%). Travel held its gains: ULCC +15.5%, JBLU +13%, MMYT +13%, ALK +10.6%, LTM +9.8%, UAL +9.4%. Energy stayed down: EOG -5.7%, COP -4.6%, XOM -4.8%, NOG -9.4%. Losers list: RH -22%, GME -16%, bitcoin miners -10% to -14%.</li>
+<li>Scans: gainers (34 names after filters), losers (21), quality screen (90; no value setup checked). The breakout scan expression was rejected by the scanner, so daily bars were checked for eight travel names instead.</li>
+<li>Crypto vs midnight ET: BTC $46,539 (-0.3%), ETH $1,439 (-0.8%), SOL $56.10 (-3.0%). No dip; spreads about 1.9%.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>MMYT</b> (10.1): $60.07 vs its $53.69 20-day high and $47.92 50-day; about 2.3x volume pace; spread 0.20%. <b>Bought $114 at $60.09</b> (cash-limited). Target $67.30, stop on a close below $55.28.</li>
+<li>Misses: ULCC is above its $8.82 high but at about 1.0x pace. RYAAY and CPA are marginal breakouts at about 1x pace. UAL, ALK, AAL and JBLU are below their 20-day highs. AVGO is in its wash-sale window to 12/16.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$253.58</td><td class="g">+32.9%</td><td class="g">+0.2%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr>
+<tr><td>PANW ½</td><td>$441.54</td><td class="g">+13.4%</td><td class="g">+0.6%</td><td>$486.58</td><td>$428.19</td><td>Hold</td></tr>
+<tr><td>RBLX</td><td>$71.26</td><td class="g">+7.9%</td><td class="g">+2.3%</td><td>$73.98</td><td>$66.06</td><td>Hold</td></tr>
+<tr><td>CHWY</td><td>$26.62</td><td class="g">+6.4%</td><td class="g">+3.3%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr>
+<tr><td>AVAV</td><td>$134.79</td><td class="g">+4.1%</td><td class="w">-3.6%</td><td>$145.05</td><td>$129.51</td><td>Hold</td></tr>
+<tr><td>EOG</td><td>$139.47</td><td class="g">+0.2%</td><td class="w">-5.7%</td><td>$152.20</td><td>$137.35</td><td>Hold; 1.5% above stop</td></tr>
+<tr><td>MMYT (new)</td><td>$60.09</td><td>0.0%</td><td class="g">+13.0%</td><td>$67.30</td><td>$55.28</td><td>Bought (#130)</td></tr>
+<tr><td>LTM</td><td>$53.57</td><td class="w">-0.1%</td><td class="g">+9.8%</td><td>$60.06</td><td>$49.33</td><td>Hold</td></tr>
+<tr><td>COP</td><td>$128.94</td><td class="w">-0.2%</td><td class="w">-4.6%</td><td>$139.14</td><td>$123.46</td><td>Hold</td></tr>
+<tr><td>BIIB</td><td>$302.38</td><td class="w">-1.3%</td><td class="g">+0.3%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr>
+<tr><td>VKTX</td><td>$38.70</td><td class="w">-4.0%</td><td class="w">-4.2%</td><td>$45.17</td><td>$37.11</td><td>Hold</td></tr>
+<tr><td>ATEX ½</td><td>$101.32</td><td class="g">+7.3%</td><td class="w">-6.8%</td><td>—</td><td>$103.82</td><td>Sold (#128), stop</td></tr>
+<tr><td>ARGX</td><td>$1,143.36</td><td>0.0%</td><td class="w">-0.2%</td><td>—</td><td>$1,143.20</td><td>Sold (#129), stop level / cash test</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> Three orders, one at a time. Realized: ATEX +$4.41, ARGX +$0.01. Today's total realized is -$15.04; all-time realized is +$41.22. Travel about 23% (LTM, MMYT), energy about 16% (EOG, COP), biotech about 11% (BIIB, VKTX), crypto 0%. Monday: check the official closes for EOG ($137.35 stop), MMYT ($53.69 breakout) and LTM ($50.81); the AVAV and CHWY catalyst windows end 12/15 and 12/16.</p>
+</section>
+
+<section><h2>Weekly review · 12/05 to 12/11</h2>
+<div class="wrap"><table>
+<tr><th></th><th>12/04 basis</th><th>12/11 close</th><th>Week</th></tr>
+<tr><td>Account</td><td>$1,077.71</td><td>$1,087.83</td><td class="g">+0.94%</td></tr>
+<tr><td>SPY</td><td>$727.72</td><td>$706.48</td><td class="w">-2.92%</td></tr>
+</table></div>
+<ul>
+<li>Account ahead of SPY by about 3.9 points on the week and 16.0 points since inception. A new closing peak of $1,123.13 was set Wednesday; Friday finished 3.14% below it. The brake stayed clear all week.</li>
+<li>28 trades, 13 buys and 15 sells. Realized <b>+$16.32</b>. The weekend crypto checks made no trades.</li>
+<li>Full closes by entry rule: 10.1 + 10.2, 3 of 6 won (-$4.16). 10.1 only, 4 of 7 (-$9.19). 10.2 only, 1 of 1 (+$8.19). The MOD half trim at its target added +$21.48. Overall 8 wins of 14, average gain about +3.9%, average loss about -4.7%.</li>
+<li>Exits: 1 target (+$21.48), 6 cash tests (+$15.05), 5 stops (-$3.68), 3 failed breakouts (-$16.53).</li>
+<li>Concentration: software and security fell from about 74% to about 6% as the earnings windows closed. The book is now travel, energy, defense, pets, biotech and gaming.</li>
+<li>Gap risk: ATEX opened 9.8% below its stop on Friday and was sold 2.4% below it at the close-stop test.</li>
+<li>Main mistake: three breakouts bought and exited within a day (U, RCL, GLUE), two of them judged on volume from the first minutes of the session. New proposal for the owner: judge 10.1 volume pace only after about 30 minutes, or require at least 2x pace earlier. Five earlier proposals remain open. Nothing is applied without owner approval.</li>
+</ul>
+</section>
+
+<section><h2>Midday</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 2/3</span></div>
+<ul>
+<li>Account <b>$1,097.67</b> after trades, 2.27% below the $1,123.13 closing peak. Cash $22.36 (2.04%) equals buying power and unleveraged buying power. No open orders.</li>
+<li>Trigger: GLUE swung from +2.2% to -4.3% and ATEX recovered from -13.9% to -7.4% (each 5+ points beyond the Morning read); RCL fell back below its $337.29 breakout.</li>
+<li>Market: SPY $709.10 (+0.8%), QQQ $642.88 (+1.6%). Airlines extended: UAL +10.9%, ALK +12.6%, JBLU +15.2%, DAL +8.4%, LTM +9.9%. Energy stayed down: COP -4.4%, EOG -5.1%, NOG -7.8%. Losers list: RH -18.9%, GME -12.9%, bitcoin miners -7% to -10%.</li>
+<li>Crypto vs midnight ET: BTC $46,792 (+0.3%), ETH $1,440 (-0.7%), SOL $56.69 (-1.9%). No dip.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>LTM</b> (10.1): $53.60 vs its $50.81 20-day high and $47.70 50-day; about 1.5x volume pace; spread 0.19%. <b>Bought $137 at $53.62.</b> Target $60.06, stop on a close below $49.33.</li>
+<li><b>COP</b> (10.3): -4.4% (threshold 3%) in the sector-wide oil selloff, with no COP-specific news found; above its $123.46 swing low. <b>Bought $118 at $129.25</b> (cash-limited). Target $139.14 (50-day), stop on a close below $123.46.</li>
+<li>Misses: RYAAY and CPA are above their 20-day highs but at about 1.0x and 0.9x pace. UAL and DAL are still below their 20-day highs.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$253.31</td><td class="g">+32.7%</td><td class="g">+0.1%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr>
+<tr><td>PANW ½</td><td>$455.60</td><td class="g">+17.0%</td><td class="g">+3.8%</td><td>$486.58</td><td>$428.19</td><td>Hold</td></tr>
+<tr><td>RBLX</td><td>$72.20</td><td class="g">+9.3%</td><td class="g">+3.6%</td><td>$73.98</td><td>$66.06</td><td>Hold; 0.7% from +10%</td></tr>
+<tr><td>CHWY</td><td>$26.96</td><td class="g">+7.7%</td><td class="g">+4.6%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr>
+<tr><td>ATEX ½</td><td>$100.61</td><td class="g">+6.6%</td><td class="w">-7.4%</td><td>$117.98</td><td>$103.82</td><td>Hold to Closing test; 3.1% below stop</td></tr>
+<tr><td>AVAV</td><td>$136.99</td><td class="g">+5.8%</td><td class="w">-2.0%</td><td>$145.05</td><td>$129.51</td><td>Hold</td></tr>
+<tr><td>ARGX</td><td>$1,164.87</td><td class="g">+1.9%</td><td class="g">+1.7%</td><td>$1,280.36</td><td>$1,143.20</td><td>Hold</td></tr>
+<tr><td>EOG</td><td>$140.35</td><td class="g">+0.9%</td><td class="w">-5.1%</td><td>$152.20</td><td>$137.35</td><td>Hold; 2.2% above stop</td></tr>
+<tr><td>LTM (new)</td><td>$53.62</td><td>0.0%</td><td class="g">+9.9%</td><td>$60.06</td><td>$49.33</td><td>Bought (#126)</td></tr>
+<tr><td>COP (new)</td><td>$129.25</td><td>0.0%</td><td class="w">-4.4%</td><td>$139.14</td><td>$123.46</td><td>Bought (#127)</td></tr>
+<tr><td>BIIB</td><td>$306.12</td><td class="w">-0.1%</td><td class="g">+1.6%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr>
+<tr><td>VKTX</td><td>$40.23</td><td class="w">-0.3%</td><td class="w">-0.4%</td><td>$45.17</td><td>$37.11</td><td>Hold</td></tr>
+<tr><td>RCL</td><td>$333.12</td><td class="w">-3.1%</td><td class="g">+2.0%</td><td>—</td><td>$316.24</td><td>Sold (#124), failed breakout</td></tr>
+<tr><td>GLUE</td><td>$10.64</td><td class="w">-4.6%</td><td class="w">-4.2%</td><td>—</td><td>$10.26</td><td>Sold (#125), failed breakout</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> Four orders, one at a time. Realized: RCL -$4.20 (a day trade, now 2 of 3), GLUE -$5.96. Today's total realized is -$19.46. Biotech about 16% (3 names), energy about 16% (2), travel about 12.5% (LTM), crypto 0%. Closing: ATEX must close above $103.82 or it exits; EOG is 2.2% above its stop; RBLX is 0.7% from its +10% level. The weekly review runs at Closing.</p>
+</section>
+
+<section><h2>Morning (early session)</h2>
+<div class="row"><span class="pill">HALT CLEAR</span><span class="pill">BRAKE CLEAR</span><span class="pill">ART.6.1 PASS</span><span class="pill">DAY TRADES 1/3</span></div>
+<ul>
+<li>Account <b>$1,093.05</b> after trades, 2.68% below the $1,123.13 closing peak. Brake level $842.35.</li>
+<li>Cash $22.52 (2.06%) equals buying power and unleveraged buying power. Two reads after fills briefly disagreed; each matched on the re-read. No open orders.</li>
+<li>Official 12/10 closes: NAVN $31.49, below its $31.82 stop. DOCU $83.27 held above $82.66; ARGX $1,145.47 held above $1,143.20.</li>
+<li>Market: SPY $704.64 (+0.2%), QQQ $634.05 (+0.2%), IWM $264.15 (flat). Energy sold off: EOG -5.7%, COP -5.4%, APA -7.9%, CVE -5.5%, XOM -4.3%. Travel rallied: UAL +7%, RYAAY +6.5%, CPA +5.7%, RCL +5.2%. Cause of the oil move not read.</li>
+<li>Scans: the gainers list (filtered) shows CORT +13%, LI +9%, NIO +8%, ALK +8% and the airlines. The losers list shows ATEX -14%, GME -13%, PL -12%, RH -10%, DELL -9% and energy names. The quality screen returned 85 names, with no value setup checked. The breakout scan had 27 hits; RCL, RBLX, HDB, RYAAY and CPA were checked.</li>
+<li>Crypto vs midnight ET: BTC $46,379 (-0.6%), ETH $1,431 (-1.4%), SOL $56.57 (-2.2%). No dip; spreads about 1.9%.</li>
+</ul>
+<h3>Setups</h3>
+<ul>
+<li><b>RCL</b> (10.1): $343.36 vs its $337.29 20-day high and $306.06 50-day; about 5-6x early volume pace; spread 0.20%. <b>Bought $136 at $343.74.</b> Target $384.99, stop on a close below $316.24.</li>
+<li><b>EOG</b> (10.3): -5.7% (threshold 3%) in a sector-wide oil selloff, with no EOG-specific news found; above its $137.35 swing low. <b>Bought $53 at $139.14</b> (cash-limited). Target $152.20 (50-day), stop on a close below $137.35.</li>
+<li>HDB and RYAAY: breakouts only 0.03% to 0.4% above their highs. UAL and DAL: below their 20-day highs and 50-day averages. COP: a dip like EOG's, but further from support. APA: below its swing low. CORT: below its 50-day.</li>
+</ul>
+<div class="wrap"><table>
+<tr><th>Ticker</th><th>Price</th><th>vs cost</th><th>Day</th><th>Target</th><th>Stop (close below)</th><th>Status</th></tr>
+<tr><td>MOD ½</td><td>$253.14</td><td class="g">+32.7%</td><td class="g">+0.1%</td><td>$283.00</td><td>$209.90</td><td>Hold</td></tr>
+<tr><td>PANW ½</td><td>$434.95</td><td class="g">+11.7%</td><td class="w">-1.0%</td><td>$486.58</td><td>$428.19</td><td>Hold; 1.6% above stop</td></tr>
+<tr><td>RBLX</td><td>$71.91</td><td class="g">+8.9%</td><td class="g">+3.2%</td><td>$73.98</td><td>$66.06</td><td>Hold; new 20-day high</td></tr>
+<tr><td>AVAV</td><td>$139.94</td><td class="g">+8.1%</td><td class="g">+0.1%</td><td>$145.05</td><td>$129.51</td><td>Hold</td></tr>
+<tr><td>CHWY</td><td>$25.63</td><td class="g">+2.4%</td><td class="w">-0.6%</td><td>$28.03</td><td>$25.03</td><td>Hold</td></tr>
+<tr><td>GLUE</td><td>$11.35</td><td class="g">+1.7%</td><td class="g">+2.2%</td><td>$12.49</td><td>$10.26</td><td>Hold</td></tr>
+<tr><td>ARGX</td><td>$1,152.17</td><td class="g">+0.8%</td><td class="g">+0.6%</td><td>$1,280.36</td><td>$1,143.20</td><td>Hold; 0.8% above stop</td></tr>
+<tr><td>RCL (new)</td><td>$343.74</td><td>0.0%</td><td class="g">+5.2%</td><td>$384.99</td><td>$316.24</td><td>Bought (#122)</td></tr>
+<tr><td>EOG (new)</td><td>$139.14</td><td>0.0%</td><td class="w">-5.9%</td><td>$152.20</td><td>$137.35</td><td>Bought (#123)</td></tr>
+<tr><td>VKTX</td><td>$40.06</td><td class="w">-0.7%</td><td class="w">-0.8%</td><td>$45.17</td><td>$37.11</td><td>Hold</td></tr>
+<tr><td>ATEX ½</td><td>$93.60</td><td class="w">-0.8%</td><td class="w">-13.9%</td><td>$117.98</td><td>$103.82</td><td>Hold to Closing test; cause unread; spread about 4%</td></tr>
+<tr><td>BIIB</td><td>$300.97</td><td class="w">-1.8%</td><td class="w">-0.1%</td><td>$343.24</td><td>$281.94</td><td>Hold</td></tr>
+<tr><td>NAVN</td><td>$31.81</td><td class="w">-8.0%</td><td class="g">+1.0%</td><td>—</td><td>$31.82</td><td>Sold (#119), stop</td></tr>
+<tr><td>DOCU</td><td>$82.08</td><td class="w">-6.7%</td><td class="w">-1.4%</td><td>—</td><td>$82.66</td><td>Sold (#120), cash test</td></tr>
+<tr><td>S</td><td>$31.91</td><td class="g">+2.5%</td><td>0.0%</td><td>—</td><td>$31.14</td><td>Sold (#121), cash test</td></tr>
+</table></div>
+<p class="sub"><b>Decision: TRADE.</b> Five orders, one at a time. Realized on the exits: NAVN -$7.39, DOCU -$3.31, S +$1.40, net -$9.30. Biotech about 28% (4 names), travel about 12%, energy about 5%, software/security about 6%, crypto 0%. Midday and Closing: ATEX must close above $103.82 or it exits; PANW is 1.6% above its stop and ARGX 0.8% above its stop; RCL must hold its $337.29 breakout. The weekly review runs at Friday Closing.</p>
+</section>
+
+<footer class="sub">Personal autonomous experiment. Not investment advice. Account masked; no share counts.</footer>
+</main>
+</body></html>
