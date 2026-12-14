@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA report 2026-12-14</title>
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-14. Shows the closing account value against its peak, integrity checks, market regime, qualifying setups, positions with targets and stops, cash against the reserve, and the Morning, Midday and Closing decisions. A compact ledger with a stop-to-target position chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Closing: no trade, every stop held into the bell</h1>
+<p class="sub">TradeTheAgent · 2026-12-14 Morning + Midday + Closing runs · agentic account ••3809 · Constitution V7</p>
+<div class="kpis">
+<div class="kpi"><span>Account (late session)</span><b>$1,078.07</b></div>
+<div class="kpi"><span>Day vs 12/11 close</span><b class="dn">-0.90%</b></div>
+<div class="kpi"><span>vs peak $1,123.13</span><b class="dn">-4.01%</b></div>
+<div class="kpi"><span>Since start ($1,000)</span><b class="up">+7.81%</b></div>
+<div class="kpi"><span>SPY since start</span><b class="dn">-7.96%</b></div>
+<div class="kpi"><span>Cash / 2% floor</span><b>$22.00 · 2.04%</b></div>
+<div class="kpi"><span>Day trades (5 days)</span><b>2 of 3</b></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black mark = late-session price; amber tick = cost. Right column = gain vs cost.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision">
+<h2>Closing decision: NO TRADE (unfunded)</h2>
+<ul>
+<li>No position hit its stop or target late in the session; cash is at the reserve (deployable ~$0.44), so no purchase without an exit.</li>
+<li><b>AVAV</b> $132.64 recovered above its $129.51 close-stop (was $128.95 at midday). Held; the 10.2 window ends 12/15.</li>
+<li><b>ORKA</b> $111.84 sits at its $111.88 breakout, on heavy volume (~1.8x the 20-day average so far). Held; a close below $111.88 means an exit at the 12/15 Morning run (no day trade).</li>
+<li><b>PANW</b> $431.19 is 0.7% above its $428.19 close-stop: Morning checks the official close.</li>
+<li>Best unfunded setup: <b>CMG</b> 10.3 (-5.1%, above its 50-day). LSCC faded to 0.5% above its breakout.</li>
+</ul>
+</div>
+<div class="card decision">
+<h2>Earlier today</h2>
+<ul>
+<li><b>Morning TRADE:</b> #131 sold BIIB at $297.80 (cash test; -$1.78; wash-sale window to 2027-01-13). #132 bought ORKA $62 at $113.89 (10.1). RBLX +10%: stop raised to $69.36.</li>
+<li><b>Midday NO TRADE:</b> AVAV under its close-stop intraday (held to the close test); CHWY touched its target, stop raised to $26.28.</li>
+</ul>
+</div>
+<div class="card">
+<h2>State and integrity</h2>
+<ul>
+<li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (-4.01% vs peak; brake level $842.35)</li>
+<li>Closing: buying power = unleveraged buying power = cash $22.00; cash not negative: <b>PASS</b></li>
+<li>No open orders (equity or crypto); no crypto held</li>
+<li>Realized today: -$1.78 (BIIB)</li>
+</ul>
+</div>
+<div class="card">
+<h2>Market regime</h2>
+<ul>
+<li>SPY $700.61 (-0.66%), QQQ $636.04 (-0.71%), IWM $262.05 (-0.46%); faded from +0.6% at the open</li>
+<li>Gainers: ORKA +18.9%, DMRA +17.7%, PRM +12.3%, IQMX +19.1%, KODK +10.7%</li>
+<li>Losers: SLS -14.9%, USAR -13.6%, RH -10.1%, UA -11.2%, CMG -5.1%</li>
+<li>Crypto vs midnight ET: BTC $46,560 (-1.5%), ETH $1,436 (-2.5%), SOL $56.49 (-2.4%); no dip; spreads ~1.9% fail the 1% limit</li>
+<li>Scans: Daily Gainers (330), Daily Losers (318), Ironclad Quality (11, all banks; no 10.4)</li>
+</ul>
+</div>
+<div class="card">
+<h2>Setups (unfunded)</h2>
+<ul>
+<li><b>CMG</b> 10.3: $37.97, -5.1% vs $40.01 (3% threshold), above its ~$33.97 50-day; spread 0.03%. First in line.</li>
+<li><b>DMRA</b> 10.1: $30.64 vs $29.00 20-day high, volume ~2.7x average; biotech gap, cause unread.</li>
+<li><b>LSCC</b> 10.1: $156.57 vs $155.74 high, faded from $162.55.</li>
+<li>Miss: <b>PRM</b> $31.75, back under its $31.76 high.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Cash and exposure</h2>
+<ul>
+<li>Cash $22.00 = 2.04% vs the 2% floor (~$21.56)</li>
+<li>Crypto 0% of the 25% cap</li>
+<li>Travel ~22.5% (LTM, MMYT), energy ~15.6% (COP, EOG), biotech ~11.3% (VKTX, ORKA); no theme above 40%</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail (late session)</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Prices from the broker late in the session, before the official close.</p>
+</div></section>
+
+<script>
+{
+const P=[
+["MOD ½",253.79,190.82,209.90,283.00,0.3,8.1,"Hold"],
+["PANW ½",431.19,389.27,428.19,486.58,-2.0,6.1,"Hold · 0.7% above stop"],
+["RBLX",70.50,66.06,69.36,73.98,-1.5,6.7,"Hold · 1.6% above stop"],
+["CHWY",27.62,25.03,26.28,28.03,3.4,14.3,"Hold"],
+["AVAV",132.64,129.51,129.51,145.05,-2.3,13.3,"Hold · back above stop"],
+["EOG",139.17,139.14,137.35,152.20,-0.6,4.9,"Hold"],
+["COP",125.83,129.25,123.46,139.14,-2.0,10.7,"Hold"],
+["ORKA",111.84,113.89,104.78,127.56,18.9,5.6,"Hold · at breakout, close test"],
+["LTM",51.88,53.62,49.33,60.06,-3.2,12.3,"Hold"],
+["MMYT",57.75,60.09,55.28,67.30,-4.1,10.2,"Hold"],
+["VKTX",40.65,40.33,37.11,45.17,6.6,5.7,"Hold"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+const L=document.getElementById("ladder");
+L.innerHTML=P.map(([t,p,c,s,g])=>{const pos=Math.max(0,Math.min(100,(p-s)/(g-s)*100));const cp=Math.max(0,Math.min(100,(c-s)/(g-s)*100));const r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${cp}%"></span><span class="mk" style="left:${pos}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
