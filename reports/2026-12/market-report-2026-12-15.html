@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA report 2026-12-15</title>
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-15. Shows the account value against its peak, integrity checks, market regime, qualifying setups, positions with targets and stops, cash against the reserve, and the day's decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Closing: AVAV stopped out, HSAI breakout in</h1>
+<p class="sub">TradeTheAgent · 2026-12-15 Morning, Midday and Closing runs · agentic account ••3809 · Constitution V7</p>
+<div class="kpis">
+<div class="kpi"><span>Account (closing run)</span><b>$1,063.19</b></div>
+<div class="kpi"><span>Day vs 12/14 close-run value</span><b class="dn">-1.38%</b></div>
+<div class="kpi"><span>SPY day</span><b class="dn">-0.73%</b></div>
+<div class="kpi"><span>vs peak $1,123.13</span><b class="dn">-5.34%</b></div>
+<div class="kpi"><span>Since start ($1,000)</span><b class="up">+6.32%</b></div>
+<div class="kpi"><span>SPY since start</span><b class="dn">-9.05%</b></div>
+<div class="kpi"><span>Cash / 2% floor</span><b>$26.74 · 2.5%</b></div>
+<div class="kpi"><span>Day trades (5 days)</span><b>2 of 3</b></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black mark = late-session price; amber tick = cost. Right column = gain vs cost. A mark pinned at an edge is beyond that level.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision">
+<h2>Closing decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#139 sold AVAV</b> at $127.66: below its $129.51 close-stop in the last order window, and its earnings-catalyst window ended today with no breakout. Realized -$2.01.</li>
+<li><b>#140 bought HSAI $133</b> at $14.78 (Art.10.1): above its $13.98 20-day high and $13.52 50-day on ~1.6x volume pace, spread 0.07%. Target ~$16.55, stop on a close below ~$13.60.</li>
+<li>Why HSAI over adding to MANE: a new theme with a tight spread; keeps biotech near 21%.</li>
+</ul>
+</div>
+<div class="card decision">
+<h2>Midday decision: TRADE (4 orders)</h2>
+<ul>
+<li><b>#135 sold EOG</b> at $136.69 (support broken, -$0.93) and <b>#136 sold COP</b> at $123.96 (no entry rule left, -$4.83).</li>
+<li><b>#137 bought RLAY $134</b> at $22.75 (10.1) and <b>#138 bought MANE $31</b> at $146.12 (10.1). Both held their breakouts into the close.</li>
+</ul>
+</div>
+<div class="card decision">
+<h2>Morning decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#133 sold ORKA</b> at $108.78: official 12/14 close below its $111.88 breakout. Realized -$2.78.</li>
+<li><b>#134 bought ORCL $59.70</b> at $108.24 (Art.10.2): FQ2 EPS $2.04 vs $1.82, +9.8% vs the $98.60 pre-event close.</li>
+</ul>
+</div>
+<div class="card">
+<h2>State and integrity</h2>
+<ul>
+<li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (-5.34% vs peak; brake level $842.35); peak unchanged</li>
+<li>Before and after every order: buying power = unleveraged buying power = cash; cash not negative: <b>PASS</b></li>
+<li>No open orders (equity or crypto) at the end of any run; no crypto held</li>
+<li>Realized today: -$10.55 (ORKA, EOG, COP, AVAV); 8 orders across 3 runs</li>
+</ul>
+</div>
+<div class="card">
+<h2>Market regime</h2>
+<ul>
+<li>Late session: SPY $692.35 (-0.73%), QQQ $631.27 (-0.08%), IWM $257.50 (-0.91%). Morning had SPY +0.42%.</li>
+<li>Oracle beat held: ORCL +10.5%</li>
+<li>Gainers (liquid): BYND +24.6%, PLAY +16.5%, RLAY +14.9%, MANE +14.3%, SMHI +14.1%, NET +10.1%, HSAI +8.3%</li>
+<li>Losers (liquid): ABSI -31.2%, IEP -21.6%, CABO -20.9%, SLS -18.7%, ACI -11.1%</li>
+<li>Crypto vs midnight ET: BTC $45,398 (+1.5%), ETH $1,406 (+2.0%), SOL $55.95 (+0.9%); no dip; spreads ~1.9% fail the 1% limit</li>
+</ul>
+</div>
+<div class="card">
+<h2>Setups (closing)</h2>
+<ul>
+<li><b>HSAI</b> 10.1: $14.80 vs $13.98 high, $13.52 50-day, ~1.6x pace. <b>Bought.</b></li>
+<li><b>MANE add</b> 10.1 still valid; ranked below (biotech weight, thin float).</li>
+<li>Failed: SMHI (average dollar volume under $5M), BYND (just under its $9.82 high), KOD (back below $123.00), DMRA (spread 1.65%), NET (below its 20-day high).</li>
+</ul>
+</div>
+<div class="card">
+<h2>Cash and exposure</h2>
+<ul>
+<li>Cash $26.74 = 2.5% vs the 2% floor (~$21.26)</li>
+<li>Crypto 0% of the 25% cap</li>
+<li>Travel ~22.7% (LTM, MMYT), biotech ~21% (RLAY, VKTX, MANE), CHWY 13.9%, HSAI 12.5%, software ~12% (PANW ½, ORCL); no theme above 40%</li>
+</ul>
+</div>
+<div class="card">
+<h2>For 12/16 Morning</h2>
+<ul>
+<li>CHWY 0.6% above its $26.28 close-stop late; its catalyst window ends 12/16</li>
+<li>MMYT 1.1% above its ~$55.28 close-stop</li>
+<li>Breakout tests on the official close: RLAY $20.79, MANE $138.25, HSAI $13.98</li>
+<li>RBLX 2.1% from its ~$73.98 target</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail (late session)</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Prices from the broker late in the session. "Day" for positions bought today is the stock's move vs the prior close.</p>
+</div></section>
+
+<script>
+{
+const P=[
+["HSAI",14.775,14.7774,13.60,16.55,8.3,12.5,"Hold · new, 10.1"],
+["RLAY",22.44,22.75,20.93,25.48,14.6,12.4,"Hold · held $20.79"],
+["MANE",146.76,146.12,134.43,163.66,14.0,2.9,"Hold · held $138.25"],
+["ORCL",108.93,108.236,99.58,121.22,10.5,5.7,"Hold · 10.2 through 12/18"],
+["MOD ½",253.56,190.82,209.90,283.00,0.2,8.2,"Hold"],
+["PANW ½",441.61,389.27,428.19,486.58,2.7,6.3,"Hold · +10% level reached"],
+["RBLX",72.47,66.06,69.36,73.98,2.8,7.0,"Hold · near target"],
+["CHWY",26.435,25.03,26.28,28.03,-4.1,13.9,"Hold · 0.6% above stop"],
+["LTM",52.92,53.62,49.33,60.06,2.6,12.7,"Hold"],
+["MMYT",55.875,60.09,55.28,67.30,-2.3,10.0,"Hold · 1.1% above stop"],
+["VKTX",40.53,40.33,37.11,45.17,2.1,5.8,"Hold"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+const L=document.getElementById("ladder");
+L.innerHTML=P.map(([t,p,c,s,g])=>{const pos=Math.max(0,Math.min(100,(p-s)/(g-s)*100));const cp=Math.max(0,Math.min(100,(c-s)/(g-s)*100));const r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${cp}%"></span><span class="mk" style="left:${pos}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
