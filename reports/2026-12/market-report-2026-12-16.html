@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA report 2026-12-16</title>
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-16. Shows the account value against its peak, integrity checks, market regime, qualifying setups, positions with targets and stops, cash against the reserve, and the day's decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Closing: every stop held, JBL +19.6% on the day, no trade</h1>
+<p class="sub">TradeTheAgent · 2026-12-16 · Morning, Midday and Closing runs · agentic account ••3809 · Constitution V7</p>
+<div class="kpis">
+<div class="kpi"><span>Account (closing run)</span><b>$1,064.43</b></div>
+<div class="kpi"><span>vs 12/15 close-run value</span><b class="up">+0.12%</b></div>
+<div class="kpi"><span>SPY late session</span><b class="up">+1.20%</b></div>
+<div class="kpi"><span>vs peak $1,123.13</span><b class="dn">-5.23%</b></div>
+<div class="kpi"><span>Since start ($1,000)</span><b class="up">+6.44%</b></div>
+<div class="kpi"><span>SPY since start</span><b class="dn">-8.46%</b></div>
+<div class="kpi"><span>Cash / 2% floor</span><b>$21.31 · 2.00%</b></div>
+<div class="kpi"><span>Day trades (5 days)</span><b>2 of 3</b></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black mark = late-session price; amber tick = cost. Right column = gain vs cost. A mark pinned at an edge is beyond that level.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision">
+<h2>Closing decision: NO TRADE</h2>
+<ul>
+<li>All close-stops held late in the session: <b>ORCL</b> $111.48 recovered above $108.24, <b>RBLX</b> $69.92 above $69.36, <b>MMYT</b> $55.61 above ~$55.28.</li>
+<li>Every holding passes the cash test; no target reached.</li>
+<li>Deployable cash ~$0.02 above the 2% floor: the best setups (ALKS, XENE, FRVO) stay unfunded.</li>
+<li>Next entry if an exit frees cash: ALKS (10.1 above $54.65), then XENE (above $42.69, needs a dated cause), FRVO (above $13.62).</li>
+</ul>
+</div>
+<div class="card">
+<h2>Midday decision: NO TRADE</h2>
+<ul>
+<li>ORCL and RBLX traded under their close-stops intraday; both were left to the close test. ETH reached its dip size but its 1.89% spread failed the 1% limit.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Morning decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#141 sold CHWY</b> at $26.12: the official 12/15 close ($26.10) was below its $26.28 close-stop. Realized +$6.08.</li>
+<li><b>#142 bought JBL $151.50</b> at $273.95 (Art.10.1 + 10.2): FQ1 EPS $4.96 vs $3.95, above its $263.12 20-day high. Now $284.08 (+3.7%).</li>
+</ul>
+</div>
+<div class="card">
+<h2>State and integrity</h2>
+<ul>
+<li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (-5.23% vs the $1,123.13 peak; brake level $842.35)</li>
+<li>Closing: buying power = unleveraged buying power = cash $21.31; cash not negative: <b>PASS</b></li>
+<li>No open orders (equity or crypto); no crypto held</li>
+</ul>
+</div>
+<div class="card">
+<h2>Market regime (late session)</h2>
+<ul>
+<li>SPY $696.84 (+1.20%), QQQ $640.09 (+2.16%), IWM $258.92 (+0.92%)</li>
+<li>Gainers (liquid): ALKS +29%, XENE +26%, FRVO +23%, JBL +19.6%, ICHR +18%, CBRS +17%, ORKA +17%, WOR +16%, TXG +16%, CRWV +14%, CIEN +13%</li>
+<li>Losers (liquid): ANNX -44%, NWGL -36%, LAES -28%, BYND -22%, AG -10.5%, AXSM -9.1%</li>
+<li>Quality screen: 105 names, LVS -6.1% to LRCX +8.9%; no value setup</li>
+<li>Crypto vs midnight ET: BTC $43,770 (-2.7%), ETH $1,352 (-4.0%), SOL $53.84 (-3.8%); no dip threshold met</li>
+</ul>
+</div>
+<div class="card">
+<h2>Setups (all unfunded)</h2>
+<ul>
+<li><b>ALKS</b> 10.1: $68.88 vs $54.65 20-day high, $46.45 50-day, 2.9x average volume</li>
+<li><b>XENE</b> 10.1: $53.32 vs $42.69 high, 5.8x volume; cause unread, biotech weight</li>
+<li><b>FRVO</b> 10.1: $16.66 vs $13.62 high, 2.2x volume</li>
+<li><b>LSCC</b> 10.1: $171.23 vs $163.19 high (+8.9% today)</li>
+<li><b>KOD</b> 10.1: $137.28 vs its $135.00 high (+11.5%); cause unread</li>
+<li><b>ORKA</b>: 10.1, but wash-sale window to 2027-01-14</li>
+</ul>
+</div>
+<div class="card">
+<h2>Cash and exposure</h2>
+<ul>
+<li>Cash $21.31 = 2.00% vs the 2% floor (~$21.29)</li>
+<li>Crypto 0% of the 25% cap</li>
+<li>Travel ~22.2% (LTM, MMYT), biotech ~21.6% (RLAY, VKTX, MANE), JBL 14.8%, software ~12.3% (PANW ½, ORCL), HSAI 12.2%, MOD ½ 8.2%, RBLX 6.7%; no theme above 40%</li>
+</ul>
+</div>
+<div class="card">
+<h2>For 12/17 Morning</h2>
+<ul>
+<li>Official 12/16 closes vs stops, especially MMYT ~$55.28 and RBLX $69.36</li>
+<li>JBL failed-breakout test $263.12; +5% level $287.64</li>
+<li>If cash frees: ALKS, then XENE, FRVO</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail (late session)</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Prices from the broker late in the session. "Day" for a position bought today is the stock's move vs the prior close.</p>
+</div></section>
+
+<script>
+{
+const P=[
+["JBL",284.075,273.945,252.03,306.82,19.6,14.8,"Hold · above $263.12"],
+["ORCL",111.475,108.24,108.24,121.22,2.9,5.8,"Hold · back above cost-stop"],
+["MOD ½",253.005,190.82,209.90,283.00,-0.1,8.2,"Hold"],
+["PANW ½",455.71,389.27,428.19,486.58,3.7,6.5,"Hold · +10% level reached"],
+["RBLX",69.92,66.06,69.36,73.98,-2.4,6.7,"Hold · 0.8% above stop"],
+["LTM",51.42,53.62,49.33,60.06,-2.3,12.3,"Hold"],
+["MMYT",55.61,60.09,55.28,67.30,0.4,9.9,"Hold · 0.6% above stop"],
+["RLAY",23.415,22.75,20.93,25.48,2.7,13.0,"Hold · above $20.79"],
+["HSAI",14.415,14.7774,13.60,16.55,-2.3,12.2,"Hold · above $13.98"],
+["VKTX",39.79,40.33,37.11,45.17,-0.8,5.7,"Hold"],
+["MANE",146.345,146.12,134.43,163.66,-0.6,2.9,"Hold · above $138.25"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+const L=document.getElementById("ladder");
+L.innerHTML=P.map(([t,p,c,s,g])=>{const pos=Math.max(0,Math.min(100,(p-s)/(g-s)*100));const cp=Math.max(0,Math.min(100,(c-s)/(g-s)*100));const r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${cp}%"></span><span class="mk" style="left:${pos}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
