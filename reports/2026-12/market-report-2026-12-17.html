@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA report 2026-12-17</title>
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-17. Shows the account value against its peak, integrity checks, market regime, qualifying setups, positions with targets and stops, cash against the reserve, and the day's decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Closing: half of JBL sold at target, FRVO bought on a breakout</h1>
+<p class="sub">TradeTheAgent · 2026-12-17 · Morning, Midday and Closing runs · agentic account ••3809 · Constitution V7</p>
+<div class="kpis">
+<div class="kpi"><span>Account (closing run)</span><b>$1,108.21</b></div>
+<div class="kpi"><span>vs 12/16 close-run value</span><b class="up">+4.11%</b></div>
+<div class="kpi"><span>SPY late session</span><b class="up">+3.15%</b></div>
+<div class="kpi"><span>vs peak $1,123.13</span><b class="dn">-1.33%</b></div>
+<div class="kpi"><span>Since start ($1,000)</span><b class="up">+10.82%</b></div>
+<div class="kpi"><span>SPY since start</span><b class="dn">-5.67%</b></div>
+<div class="kpi"><span>Cash / 2% floor</span><b>$23.12 · 2.09%</b></div>
+<div class="kpi"><span>Day trades (5 days)</span><b>2 of 3</b></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black mark = late-session price; amber tick = cost. Right column = gain vs cost. A mark pinned at an edge is beyond that level.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision">
+<h2>Closing decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#145 sold half of JBL</b> at $309.73: its ~$306.82 target was hit and volume was running at ~0.65x its average, so momentum was slowing. Realized +$16.15 (+13%). Day trade 2 of 3.</li>
+<li>The remaining JBL half gets a new target of ~$330.00 and a stop raised to a close below $293.50, the breakout level.</li>
+<li><b>#146 bought FRVO $138.40</b> at $18.28 (Art.10.1): above its $17.04 20-day high and $10.86 50-day average on ~1.14x volume pace. Target ~$20.47, stop close below ~$16.82.</li>
+<li>Why not WOLF (10.1, ~2.2x pace): no verified dated cause, a pattern that failed before. LSCC, XENE and ALKS failed the volume test.</li>
+</ul>
+</div>
+<div class="card decision">
+<h2>Midday decision: NO TRADE</h2>
+<ul>
+<li>ORCL reached its +10% level and HSAI its +5% level. Both still had momentum, so the stops were raised: ORCL to a close below $113.65, HSAI to a close below $14.78 (cost).</li>
+<li>Cash was 1.97%, under the 2% reserve after price gains, so no purchase was possible.</li>
+</ul>
+</div>
+<div class="card decision">
+<h2>Morning decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#143 sold MMYT</b> at $54.74: the official 12/16 close was below its close-stop. Realized -$10.15.</li>
+<li><b>#144 added JBL $103.40</b> at $295.89 (Art.10.1 + 10.2): new 20-day high on day two after its earnings beat.</li>
+<li>Stops raised at the +5% level: JBL and RLAY.</li>
+</ul>
+</div>
+<div class="card">
+<h2>State and integrity</h2>
+<ul>
+<li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (-1.33% vs the $1,123.13 peak; brake level $842.35)</li>
+<li>Buying power = unleveraged buying power = cash, and cash not negative, at the start of every run and after every order: <b>PASS</b></li>
+<li>No open orders (equity or crypto) at the end; no crypto held</li>
+<li>All close-stops held in the last order window</li>
+</ul>
+</div>
+<div class="card">
+<h2>Market regime</h2>
+<ul>
+<li>Late session: SPY $718.06 (+3.15%), QQQ $665.81 (+4.21%), IWM $264.62 (+2.35%). The risk-on rally held all day; semis and AI hardware led</li>
+<li>Gainers (liquid): WOLF +36%, MEI +41%, IA +27%, BOT +23%, AGLT +23%, BNAI +18%</li>
+<li>Losers (liquid): MLKN -22.5%, GLIBK -16%, GRAL -8.8%, WGO -6%, FA -6%</li>
+<li>Quality screen: 82 names (NVDA +12%, CRDO +16%); no value setup</li>
+<li>Crypto vs midnight ET: BTC $46,057 (+2.4%), ETH $1,489 (+6.7%), SOL $57.87 (+4.3%); no dip, spreads ~1.9%</li>
+</ul>
+</div>
+<div class="card">
+<h2>Setups at Closing</h2>
+<ul>
+<li><b>FRVO</b> 10.1: $18.28 vs $17.04 high, $10.86 50-day, ~1.14x pace · <b>bought</b></li>
+<li><b>WOLF</b> 10.1: $29.53 vs $24.79 high, ~2.2x pace; cause unverified · passed</li>
+<li>Failed the volume test: LSCC (~0.45x), XENE (~0.80x), ALKS (~0.67x), all above their highs</li>
+<li>Misses: MRNA $247.91 under its $271.39 high; KOD pace unread; CMG -2.5% (under the 3% dip size)</li>
+</ul>
+</div>
+<div class="card">
+<h2>Cash and exposure</h2>
+<ul>
+<li>Cash $23.12 = 2.09% vs the 2% floor (~$22.16)</li>
+<li>Crypto 0% of the 25% cap</li>
+<li>Largest: RLAY 13.2%, HSAI 12.8%, JBL ½ 12.6%, FRVO 12.5%. Biotech ~21.5%; AI hardware if grouped ~33% (from ~46%); software ~12%; energy (FRVO) 12.5%. No theme above 40%</li>
+</ul>
+</div>
+<div class="card">
+<h2>For tomorrow (Fri 12/18)</h2>
+<ul>
+<li>Official 12/17 closes vs stops, especially LTM ~$49.33, JBL ½ $293.50, FRVO $17.04 / ~$16.82</li>
+<li>ORCL target ~$121.22 is 0.9% away; its catalyst window ends 12/18</li>
+<li>If cash frees: WOLF only with a dated cause; ALKS above $69.49 or XENE above $56.40 on pace</li>
+<li>Weekly review at Friday Closing</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail (late session)</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Late-session broker prices, not the official close. JBL cost is the remaining half after first-in-first-out lot relief.</p>
+</div></section>
+
+<script>
+{
+const P=[
+["RLAY",24.795,22.75,22.75,25.48,5.2,13.2,"Hold · +10% level $25.03 next"],
+["HSAI",15.745,14.78,14.78,16.55,9.5,12.8,"Hold · stop at cost"],
+["JBL ½",309.675,290.93,293.50,330.00,7.7,12.6,"Half sold at target · stop raised"],
+["FRVO",18.28,18.28,16.82,20.47,10.5,12.5,"New · Art.10.1 breakout"],
+["LTM",50.42,53.62,49.33,60.06,-2.0,11.6,"Hold · 2.2% above stop"],
+["MOD ½",253.42,190.82,209.90,283.00,0.1,7.9,"Hold"],
+["RBLX",71.44,66.06,69.36,73.98,2.9,6.6,"Hold"],
+["PANW ½",465.59,389.27,428.19,486.58,2.3,6.4,"Hold"],
+["ORCL",120.13,108.24,113.65,121.22,6.9,6.0,"Hold · 0.9% under target"],
+["VKTX",39.735,40.33,37.11,45.17,1.5,5.4,"Hold"],
+["MANE",151.405,146.12,134.43,163.66,4.4,2.9,"Hold"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+const L=document.getElementById("ladder");
+L.innerHTML=P.map(([t,p,c,s,g])=>{const pos=Math.max(0,Math.min(100,(p-s)/(g-s)*100));const cp=Math.max(0,Math.min(100,(c-s)/(g-s)*100));const r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${cp}%"></span><span class="mk" style="left:${pos}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
