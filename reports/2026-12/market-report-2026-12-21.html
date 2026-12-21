@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TTA report 2026-12-21</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-21. Shows the account value against its peak, integrity checks, market regime, qualifying setups, positions with targets and stops, cash against the reserve, and the day's decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+h3{font-size:16px;margin:12px 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Closing: MOD sold, VST bought, new account high</h1>
+<p class="sub">TradeTheAgent · 2026-12-21 · Morning, Midday and Closing runs · agentic account ••3809 · Constitution V7</p>
+<div class="kpis">
+<div class="kpi"><span>Account (closing run)</span><b>$1,131.42</b></div>
+<div class="kpi"><span>Day</span><b class="up">+1.47%</b></div>
+<div class="kpi"><span>SPY day</span><b class="up">+0.49%</b></div>
+<div class="kpi"><span>Closing peak</span><b class="up">new high</b></div>
+<div class="kpi"><span>Since start ($1,000)</span><b class="up">+13.14%</b></div>
+<div class="kpi"><span>SPY since start</span><b class="dn">-3.98%</b></div>
+<div class="kpi"><span>Cash / 2% floor</span><b>$22.73 · 2.01%</b></div>
+<div class="kpi"><span>Realized today</span><b class="up">+$29.81</b></div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black mark = late-session price; amber tick = cost. Right column = gain vs cost.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision">
+<h2>Closing decision: TRADE (2 orders)</h2>
+<ul>
+<li><b>#153 sold the last half of MOD</b> at $252.44. Realized <span class="up">+$21.31 (+32.3%)</span>. It met no entry rule: every close since its 12/09 gap has been between $251.00 and $253.21, which looks like a pending deal price (inference, no source found).</li>
+<li><b>#154 bought VST $87.30</b> at $149.00 (Art.10.1): 6.5% above its $140.07 20-day high, above its ~$135 50-day, on 1.29x average volume. Cause of the move not found. Stop: close below $140.07. Target ~$166.88.</li>
+<li><b>ASTS held</b> at $32.94, 1.9% above its ~$32.33 close-stop and above its $31.36 breakout level.</li>
+<li>No stop or target was hit at this run.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Data correction: volume</h2>
+<ul>
+<li>Summed intraday bars capture only about 20-33% of real volume (checked against the 12/18 daily bars), so the volume pace quoted at Morning and Midday was too low.</li>
+<li><b>Midday:</b> TWST and RBLX were rejected on that understated volume. Both probably met the breakout rule. No cash was available either way.</li>
+<li><b>Morning:</b> the RBLX sale at $74.38 hit its target but also leaned on a slow-volume reading. RBLX later traded near $78.83.</li>
+<li>Closing used full session volume instead.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Earlier today</h2>
+<ul>
+<li><b>Morning #151 sold RBLX</b> at $74.375 at its target. Realized <span class="up">+$8.50 (+12.6%)</span>.</li>
+<li><b>Morning #152 bought ASTS $75.60</b> at $35.14 on a breakout above $31.36.</li>
+<li><b>Morning:</b> HSAI and ORCL held past their targets; stops raised to closes below $16.19 and $119.06.</li>
+<li><b>Midday:</b> no trade. ASTS faded from +25% to +16% on the day.</li>
+</ul>
+</div>
+<div class="card">
+<h2>State and integrity</h2>
+<ul>
+<li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (brake level $848.57)</li>
+<li>New peak closing value $1,131.42; prior $1,123.13 on 12/09</li>
+<li>Buying power = unleveraged buying power = cash $22.73, cash not negative: <b>PASS</b></li>
+<li>No open orders; no crypto held · Day trades: 1 of 3</li>
+</ul>
+</div>
+<div class="card">
+<h2>Market regime</h2>
+<ul>
+<li>SPY $730.92 (+0.49%), QQQ $676.12 (-0.1%), IWM +0.2%, DIA +0.4%</li>
+<li>Gainers: CARS +32%, AGLT +18%, ASTS +17%, HAWK +13%, PAYS +11%, RBLX +10%, HSAI +10%, U +9%, VST +7%</li>
+<li>Losers: VKTX -27% (sold Friday), COCO -12%, MBX -9%, ALAB -9%, HAS -7%</li>
+<li>Crypto vs midnight ET: BTC $44,566 (-2.4%), ETH $1,462 (-3.1%), SOL $56.78 (-4.1%); no dip trigger (6% / 8%)</li>
+</ul>
+</div>
+<div class="card">
+<h2>Setups ranked</h2>
+<ul>
+<li><b>VST</b> 10.1: $149.12 vs $140.07 high, 1.29x volume · bought</li>
+<li><b>AGLT</b> 10.1 + 10.2: $15.79 vs $13.62 high, 1.80x · up ~54% in three sessions, too extended</li>
+<li><b>HAWK</b> 10.1: $23.00 vs $21.02, 1.76x · <b>PAYS</b> 10.1: $16.57 vs $14.96, 1.8x · no dated cause</li>
+<li><b>RBLX, TWST, RIVN, ONDS, JOYY</b> also meet 10.1, ranked lower; RBLX was sold today</li>
+<li>Misses: U below $56.21, IONQ below $36.86, DRI below $250.53</li>
+</ul>
+</div>
+<div class="card">
+<h2>Cash and exposure</h2>
+<ul>
+<li>Cash $22.73 = 2.01% vs the 2% floor (~$22.63) · Crypto 0% of the 25% cap</li>
+<li>Software/internet ~30%, AI hardware if grouped ~26%, power/energy ~20%, biotech ~16%, space ~6%</li>
+<li>No theme above 40%, no position above 60%</li>
+</ul>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail (late session)</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Late-session broker prices, not official closes. Day moves for ASTS and VST are the stock's move; both were bought today. This week: Thursday 12/24 is a half day and Friday 12/25 is closed.</p>
+</div></section>
+
+<script>
+{
+const P=[
+["HSAI",17.51,14.78,16.19,18.48,9.5,13.9,"Hold"],
+["RLAY",25.215,22.75,23.89,25.48,0.8,13.1,"Hold · 1% under target"],
+["JBL ½",311.14,290.93,293.50,330.00,-0.6,12.4,"Hold · catalyst window to 12/22"],
+["BB",13.345,12.60,12.60,14.11,4.9,12.2,"Hold · stop at cost"],
+["FRVO",17.8034,18.28,16.82,20.47,1.3,11.9,"Hold"],
+["VST",148.96,149.00,140.07,166.88,6.5,7.7,"New"],
+["PANW ½",495.715,389.27,481.24,540.00,1.7,6.7,"Hold"],
+["ASTS",32.935,35.14,32.33,40.41,17.1,6.3,"Watch · 1.9% above stop"],
+["ORCL",120.72,108.24,119.06,135.30,0.2,5.9,"Hold · 1.4% above stop"],
+["APP",498.295,493.99,463.00,553.27,1.3,5.1,"Hold"],
+["MANE",146.785,146.12,134.43,163.66,0.4,2.8,"Hold · watch $143.93"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+const L=document.getElementById("ladder");
+L.innerHTML=P.map(([t,p,c,s,g])=>{const pos=Math.max(0,Math.min(100,(p-s)/(g-s)*100));const cp=Math.max(0,Math.min(100,(c-s)/(g-s)*100));const r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${cp}%"></span><span class="mk" style="left:${pos}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
