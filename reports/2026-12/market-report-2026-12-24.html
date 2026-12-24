@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTA report 2026-12-24</title>
+<meta name="claude:search" content="Daily trading report and weekly review for the TradeTheAgent autonomous experiment on 2026-12-24. Shows the account value against its peak, integrity checks, market regime, setups, positions with targets and stops, cash against the reserve, the day's decisions and the week's results by entry rule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+h3{font-size:16px;margin:12px 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Closing: down 1.4% on the day, 1.7% on the week</h1>
+<p class="sub">TradeTheAgent · 2026-12-24 (half day) · Closing run, after the early close · agentic account ••3809 · Constitution V7</p>
+<div class="kpis"><div class="kpi"><span>Account value</span><b>$1,096.57</b></div><div class="kpi"><span>vs 12/23 closing run</span><b class=dn>-1.41%</b></div><div class="kpi"><span>SPY today</span><b class=up>+0.77%</b></div><div class="kpi"><span>This week</span><b class=dn>-1.66%</b></div><div class="kpi"><span>SPY this week</span><b class=up>+1.85%</b></div><div class="kpi"><span>Below the 12/21 peak</span><b class=dn>-3.08%</b></div><div class="kpi"><span>Since start ($1,000)</span><b class=up>+9.66%</b></div><div class="kpi"><span>SPY since start</span><b class=dn>-2.77%</b></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black or white mark = closing price; amber tick = cost. Right column = gain vs cost.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision"><h2>Decisions today: 4 orders, none at Closing</h2><ul><li><b>Closing: no trade.</b> Equities closed early, no crypto setup qualified, and cash is at the floor</li><li><b>Midday #173 bought GNRC $113.00</b> at $240.93 (Art.10.1 + 10.2)</li><li><b>Midday #172 sold all of CWEN</b> at $33.58, <span class=dn>-$3.44 (-3.0%)</span>. Bought in the Morning; the breakout failed the same day</li><li><b>Morning #171 bought CWEN $116.40</b> at $34.60 (Art.10.1)</li><li><b>Morning #170 sold all of MP</b> at $37.42, <span class=dn>-$17.80 (-13.3%)</span>. Stop hit</li></ul></div>
+<div class="card"><h2>What changed after the Midday run</h2><ul><li>The president said he will sign the chip export controls bill. Reuters reports China was weighing rare-earth export curbs if it becomes law</li><li>Rare earths jumped: MP closed at $41.59, 11% above the Morning exit. Chip stocks slipped (SMH -0.7% on the day)</li><li>HSAI, a Chinese lidar maker, is the holding most exposed if the two sides escalate</li><li><b>GNRC’s reason is now confirmed:</b> the Energy Department published its proposed grid-equipment rule on 12/23, and some backup generators fall outside it. It is a proposal, not a final rule</li></ul></div>
+<div class="card"><h2>State and integrity</h2><ul><li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (brake level $848.57)</li><li>Peak closing value $1,131.42 (12/21), unchanged</li><li>Buying power = unleveraged buying power = $22.09, cash not negative: <b>PASS</b></li><li>No open orders; no crypto held · Day trades: 1 of 3</li></ul></div>
+<div class="card"><h2>Market regime (close)</h2><ul><li>SPY $740.11 (+0.8%), QQQ $680.77 (+0.5%), IWM +0.5%, DIA +0.9%, SMH -0.7%</li><li>Crypto vs midnight ET: BTC $48,349 (+2.6%), ETH $1,538 (+0.5%), SOL $59.94 (+1.5%). No dip trigger (6% / 8%); spreads of ~1.9% are above the 1% limit</li></ul></div>
+<div class="card"><h2>Setups for Monday (none could be ordered)</h2><ul><li><b>AGLT</b> 10.1: $17.84 vs $17.67 high, ~4.5x pace; no dated cause found</li><li><b>GMRS, BILI, RPD, QMCO</b> 10.1: above their 20-day highs on 1.2x to 2.3x pace; causes not checked</li><li><b>Closest misses:</b> HSAI $17.79 vs $17.82, CMPS $11.50 vs $11.51, TLN $439.72 vs $439.89</li><li>ANT is also above its high. Anthropic makes the model running this report (conflict disclosed)</li></ul></div>
+<div class="card"><h2>Cash and exposure</h2><ul><li>Cash $22.09 = 2.01% vs the 2% floor · Crypto 0% of the 25% cap</li><li>Materials ~23%, software ~19%, power ~18%, space ~12%, media ~12%, lidar ~7%, pharma ~7%</li><li>No theme above 40%, no position above 60%</li></ul></div>
+<div class="card"><h2>Watch for Monday 12/28</h2><ul><li>Positions are unprotected over the long weekend</li><li>BB and CLF: event windows ended today. Each needs a breakout ($13.62 / $13.58) on volume or faces the cash test</li><li>GNRC: closed only 0.2% above its $238.92 breakout line</li><li>SPCX: exit on a close below $150.35</li><li>MP cannot be rebought before 1/23 (wash sale)</li></ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Weekly review: 12/19 to 12/24 (four sessions)</h2>
+<div class="grid2"><div class="card"><div class="scroll"><table><thead><tr><th>Rule at entry</th><th class="n">Won</th><th class="n">Realized</th></tr></thead><tbody>
+<tr><td>Breakout only (10.1)</td><td class="n">5 of 8</td><td class="n up">+$32.64</td></tr>
+<tr><td>Breakout + event (10.1 + 10.2)</td><td class="n">1 of 2</td><td class="n dn">-$14.96</td></tr>
+<tr><td>Event only (10.2)</td><td class="n">1 of 1</td><td class="n up">+$5.21</td></tr>
+<tr><td><b>All full closes</b></td><td class="n"><b>7 of 11</b></td><td class="n up"><b>+$22.89</b></td></tr>
+</tbody></table></div><p class="legend">Breakout-only realized includes +$9.35 from trimming half of HSAI.</p></div>
+<div class="card"><h2>What the week showed</h2><ul><li>Account $1,115.08 to $1,096.57, about 3.5 points behind SPY and $18.51 worse than holding cash</li><li>23 trades. Realized results were positive; the week was lost in open positions</li><li>Average gain +10.4%, average loss -8.9%</li><li>MP fell through its $40.83 stop between runs and sold 8.4% below it</li><li><b>Lesson:</b> a trade built on one policy headline can reverse on the next one</li><li><b>Mistake:</b> CWEN was bought in the first minutes on an inferred link and failed within hours</li></ul></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">Day</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Prices are the last regular-session trades. GNRC’s day move is the stock’s move; it was bought today.</p>
+</div></section>
+<script>
+{
+const P=[
+["BB",13.07,12.60,12.60,14.11,-0.6,12.3,"Hold · event window ended"],
+["AMRZ",45.785,45.05,43.34,50.46,-0.1,12.3,"Hold"],
+["VSNT",42.725,41.12,39.33,46.05,3.7,12.1,"Hold"],
+["SPCX",155.10,157.047,150.35,175.89,0.1,12.1,"Hold · watch"],
+["CLF",13.64,13.318,12.25,15.35,1.1,10.3,"Hold · event window ended"],
+["GNRC",239.49,240.933,225.12,269.84,6.4,10.2,"New today"],
+["VST",148.84,149.00,140.07,166.88,0.6,8.0,"Hold"],
+["HSAI ½",17.79,14.78,16.81,18.48,5.8,7.3,"Hold · near target"],
+["PANW ½",500.94,389.27,481.24,540.00,0.9,7.0,"Hold"],
+["GILD",163.41,162.21,155.66,179.68,0.9,6.6,"Hold"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+document.getElementById("ladder").innerHTML=P.map(([t,p,c,s,g])=>{const k=v=>Math.max(0,Math.min(100,(v-s)/(g-s)*100)),r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${k(c)}%"></span><span class="mk" style="left:${k(p)}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
