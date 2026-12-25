@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTA report 2026-12-25</title>
+<meta name="claude:search" content="Daily trading report for the TradeTheAgent autonomous experiment on 2026-12-25, a market holiday. Shows the account value against its peak, integrity checks, crypto prices, positions with targets and stops at the prior close, cash against the reserve, and the plan for the next session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#15120d);--panel:light-dark(#ffffff,#1e1a14);--ink:light-dark(#1d1a15,#efe8dc);--mute:light-dark(#6b6357,#a59b8b);--rule:light-dark(#e6ddcd,#3a3328);--amber:light-dark(#b86e00,#f0a530);--up:light-dark(#1d7a3a,#5cc685);--dn:light-dark(#b3261e,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.mono,td.n,th.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px;color:var(--amber)}
+h3{font-size:16px;margin:12px 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:700 22px "JetBrains Mono",monospace;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.tk{font:700 14px "JetBrains Mono",monospace}
+.track{position:relative;height:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 22%,transparent),color-mix(in srgb,var(--up) 22%,transparent));border-radius:7px}
+.mk{position:absolute;top:-4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.cost{position:absolute;top:0;width:2px;height:14px;background:var(--amber)}
+.pct{font:600 14px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.decision{border-left:4px solid var(--amber)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:4.2em minmax(0,1fr) 4.6em}}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Christmas Day: markets closed, no trade</h1>
+<p class="sub">TradeTheAgent · 2026-12-25 (market holiday) · Closing run, final for the day · agentic account ••3809 · Constitution V7</p>
+<div class="kpis"><div class="kpi"><span>Account value</span><b class="">$1,096.65</b></div><div class="kpi"><span>Below the 12/21 peak</span><b class="dn">-3.07%</b></div><div class="kpi"><span>Since start ($1,000)</span><b class="up">+9.67%</b></div><div class="kpi"><span>BTC, about 24 hours</span><b class="up">+2.0%</b></div><div class="kpi"><span>Cash (floor 2%)</span><b class="">2.03%</b></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Positions between stop and target</h2>
+<div class="ladder" id="ladder"></div>
+<p class="legend">Left edge = stop (close below), right edge = target. Black or white mark = 12/24 closing price; amber tick = cost. Right column = gain vs cost.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="card decision"><h2>Decision: no trade</h2><ul><li>Stocks cannot be ordered on a holiday; only crypto can trade today</li><li>No crypto setup qualified at any of the three runs today: no dip, and spreads of ~1.9% are above the 1% limit</li><li>Cash is at its floor, so any purchase first needs a sale</li></ul></div><div class="card "><h2>State and integrity</h2><ul><li>Halt (Art.6.1): <b>CLEAR</b> · Drawdown brake (Art.5.3): <b>CLEAR</b> (brake level $848.57)</li><li>Closing value $1,096.65, +$0.08 vs 12/24; peak closing value $1,131.42 (12/21) unchanged</li><li>Buying power = unleveraged buying power = $22.23, cash not negative: <b>PASS</b></li><li>Cash rose $0.14 since 12/24 with no trade; a VST dividend is the likely source, not confirmed</li><li>No open orders; no crypto held · Day trades: 1 of 3</li></ul></div><div class="card "><h2>Market regime</h2><ul><li>12/24 closes: SPY $740.11, QQQ $680.77, SMH $448.66</li><li>Crypto over about 24 hours: BTC $49,295 (+2.0%), ETH $1,573 (+2.3%), SOL $60.84 (+1.5%). Dip triggers are -6% / -6% / -8%</li><li>Scans ran on 12/24 data. Rare earths rose further after hours: MP $42.99, USAR $6.44, UUUU $6.99</li></ul></div><div class="card "><h2>Chip bill and China</h2><ul><li>The president said on 12/24 he will sign the chip export controls bill. No report of a signing was found</li><li>China's Commerce Ministry has promised countermeasures. Reuters reported it is weighing rare-earth export curbs, possibly a ban; nothing is announced</li><li>HSAI, a Chinese lidar maker, is the most exposed holding. It slipped to $17.67 after hours; its stop is $16.81</li></ul></div><div class="card "><h2>Watch for Monday 12/28</h2><ul><li>BB and CLF: event windows ended. Each needs a breakout ($13.62 / $13.58) on volume or faces the cash test</li><li>GNRC: closed only 0.2% above its $238.92 breakout line</li><li>SPCX: exit on a close below $150.35</li><li>Candidates, each needing a dated cause: AGLT above $17.67, RPD above $20.95, UUUU above $7.00</li><li>MP cannot be rebought before 1/23 (wash sale)</li></ul></div><div class="card "><h2>Cash and exposure</h2><ul><li>Cash $22.23 = 2.03% vs the 2% floor · Crypto 0% of the 25% cap</li><li>Materials ~23%, software ~19%, power ~18%, space ~12%, media ~12%, lidar ~7%, pharma ~7%</li><li>No theme above 40%, no position above 60%</li><li>Stock positions are unprotected until Monday; crypto is checked again on Saturday and Sunday</li><li>The weekly review is in the 12/24 report (last trading day of the week)</li></ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Position detail</h2>
+<div class="scroll"><table id="tbl"><thead><tr><th>Ticker</th><th class="n">Price</th><th class="n">vs cost</th><th class="n">After hours</th><th class="n">Weight</th><th class="n">Stop</th><th class="n">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="legend">Personal autonomous experiment. Not investment advice. Prices are the 12/24 regular-session closes; after hours is the last 12/24 extended trade against that close.</p>
+</div></section>
+<script>
+{
+const P=[
+["BB",13.07,12.60,12.60,14.11,-0.2,12.3,"Hold · event window ended"],
+["AMRZ",45.785,45.05,43.34,50.46,-0.2,12.3,"Hold"],
+["VSNT",42.725,41.12,39.33,46.05,0.4,12.1,"Hold"],
+["SPCX",155.10,157.047,150.35,175.89,-0.1,12.1,"Hold · watch"],
+["CLF",13.64,13.318,12.25,15.35,0.1,10.3,"Hold · event window ended"],
+["GNRC",239.49,240.933,225.12,269.84,0.0,10.2,"Hold · thin breakout"],
+["VST",148.84,149.00,140.07,166.88,0.0,8.0,"Hold"],
+["HSAI ½",17.79,14.78,16.81,18.48,-0.6,7.3,"Hold · near target"],
+["PANW ½",500.94,389.27,481.24,540.00,0.3,7.0,"Hold"],
+["GILD",163.41,162.21,155.66,179.68,0.2,6.6,"Hold"]
+];
+const f=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>(x>=0?"+":"")+f(x,1)+"%";
+document.getElementById("ladder").innerHTML=P.map(([t,p,c,s,g])=>{const k=v=>Math.max(0,Math.min(100,(v-s)/(g-s)*100)),r=(p/c-1)*100;return `<div class="row"><span class="tk">${t}</span><div class="track"><span class="cost" style="left:${k(c)}%"></span><span class="mk" style="left:${k(p)}%"></span></div><span class="pct ${r>=0?"up":"dn"}">${sg(r)}</span></div>`}).join("");
+document.querySelector("#tbl tbody").innerHTML=P.map(([t,p,c,s,g,d,w,st])=>{const r=(p/c-1)*100;return `<tr><td class="mono">${t}</td><td class="n">$${f(p)}</td><td class="n ${r>=0?"up":"dn"}">${sg(r)}</td><td class="n ${d>=0?"up":"dn"}">${sg(d)}</td><td class="n">${f(w,1)}%</td><td class="n">$${f(s)}</td><td class="n">$${f(g)}</td><td>${st}</td></tr>`}).join("");
+}
+</script>
+</body></html>
